@@ -90,6 +90,20 @@ else
 	echo "INFO: 'desirable-only' requested; skipping full extra feed build."
 fi
 
+# Run the SBOM-based CVE scan when requested (replaces the deprecated cve-check class)
+if [ "${NILRT_SBOM_CVE_CHECK:-0}" = "1" ]; then
+    if [ "$desirable_only" = true ]; then
+        cve_target=packagegroup-ni-desirable
+    else
+        cve_target=packagefeed-ni-extra
+    fi
+    # Some extra/ recipes are known to fail (see the feed build above), so
+    # keep going, but make an incomplete CVE scan visible in the log.
+    if ! bitbake --continue --runall=sbom_cve_check_recipe "$cve_target"; then
+        echo "WARNING: sbom-cve-check reported failures; extra/ CVE results may be incomplete." >&2
+    fi
+fi
+
 # If the user provided a core/ feed path, dedupe against it.
 if [ -n "${core_feed_path}" ]; then
 	[ -d "$core_feed_path" ] || (echo "ERROR: core feed path $core_feed_path is not a directory." >&2; exit 1)
