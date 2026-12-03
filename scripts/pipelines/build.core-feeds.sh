@@ -10,3 +10,8 @@ bitbake package-index
 
 # AB#2791248: Build the Linux Kernel to ensure CVEs are made available
 bitbake linux-nilrt
+
+# Run the SBOM-based CVE scan when requested (replaces the deprecated cve-check class)
+if [ "${NILRT_SBOM_CVE_CHECK:-0}" = "1" ]; then
+    bitbake --runall=sbom_cve_check_recipe packagefeed-ni-core linux-nilrt
+fi
