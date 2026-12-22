@@ -9,9 +9,42 @@ This changelog attempts to conform to the changelog spec on [keepachangelog.org]
 The evergreen, canonical changelog for *all NILRT branches* can be [found here](https://github.com/ni/nilrt/blob/HEAD/CHANGELOG.md).
 
 ## Latest Updates
-* nilrt: 378
-* meta-nilrt: 1101
-* linux: 298
+* nilrt: 391
+* meta-nilrt: 1196
+* linux: 316
+
+----
+## 12.0
+Branch: `nilrt/27.0/wrynose`
+
+### nilrt
+
+#### Added
+- [Added](https://github.com/ni/linux/pull/311) LCI support for VirtualBench.
+- [Added](https://github.com/ni/linux/pull/308) SPI device ID for the SLSC module, enabling user-space access through `spidev`.
+
+### meta-nilrt
+
+#### Added
+- [Added](https://github.com/ni/meta-nilrt/pull/1157) support for upgrading ARM safemode images from package feeds through `ni-safemode-image`.
+- [Added](https://github.com/ni/meta-nilrt/pull/1159) UEFI capsule updates through `fwupd`.
+- [Added](https://github.com/ni/meta-nilrt/pull/1135) a setting to enable the firewall.
+
+#### Changed
+- [Upgraded](https://github.com/ni/meta-nilrt/pull/1196) `nilrt-snac` to `v4.0.0`.
+- [Upgraded](https://github.com/ni/meta-nilrt/pull/1153) Salt to `3008.3`.
+- [Changed](https://github.com/ni/meta-nilrt/pull/1143) the default package feeds to use HTTPS.
+- [Renamed](https://github.com/ni/meta-nilrt/pull/1145) `ni-factory-reset` to `ni-password-reset`.
+- [Changed](https://github.com/ni/meta-nilrt/pull/1154) the minimum supported safemode version to 27.0.
+- [Reduced](https://github.com/ni/meta-nilrt/pull/1168) boot time.
+
+#### Security
+- [Hardened](https://github.com/ni/linux/pull/312) the kernel configuration.
+- [Changed](https://github.com/ni/meta-nilrt/pull/1150) kernel security defaults.
+- [Enabled](https://github.com/ni/meta-nilrt/pull/1149) CPU mitigations by default in the runmode GRUB configuration.
+
+#### Removed
+- [Removed](https://github.com/ni/meta-nilrt/pull/1130) and [removed](https://github.com/ni/meta-nilrt/pull/1132) the webserver packages.
 
 ----
 ## 11.7
