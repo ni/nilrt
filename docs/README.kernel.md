@@ -98,8 +98,7 @@ apt-get update && apt-get install -y \
 	libelf-dev \
 	libssl-dev \
 	make \
-	u-boot-tools \
-""
+	u-boot-tools
 ```
 
 
@@ -112,9 +111,6 @@ NI's linux repository has various branches of the form
 `nilrt/$NI_VERSION/$KERNEL_VERSION`, where `$NI_VERSION` is something
 like `master` or `23.3`, and `$KERNEL_VERSION` is the major and minor
 portions of the upstream kernel version that the branch is based upon.
-
-Note that only kernel versions 4.14 and below support ARM targets at
-this time.
 
 The authoritative source for corresponding NI release versions to kernel
 versions is in the recipe for the package on the appropriate branch,
@@ -153,7 +149,7 @@ The corresponding branch in the linux repository would be `nilrt/23.3/5.15`.
 ### Cloning the Repository
 
 If it will be necessary to perform kernel builds for several versions,
-it may be desirable to retrive the full history:
+it may be desirable to retrieve the full history:
 
 ```bash
 git clone -b $BRANCH https://github.com/ni/linux.git
@@ -391,13 +387,13 @@ ssh root@$TARGET
    with the gcc version on the target. Check the output logs under:
    /var/lib/dkms/<ni_module>/<version>/build/make.log.
 
-7. (optional) Check dkms status.
+4. (optional) Check dkms status.
 
    ```bash
    dkms status
    ```
 
-8. Reboot the target.
+5. Reboot the target.
 
 
 ## Target Doesn't Boot the Kernel
