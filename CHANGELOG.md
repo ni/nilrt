@@ -27,24 +27,31 @@ Branch: `nilrt/27.0/wrynose`
 
 #### Added
 - [Added](https://github.com/ni/meta-nilrt/pull/1157) support for upgrading ARM safemode images from package feeds through `ni-safemode-image`.
+- [Added](https://github.com/ni/meta-nilrt/pull/1119) support for upgrading x64 safemode images from package feeds through `ni-safemode-image`.
 - [Added](https://github.com/ni/meta-nilrt/pull/1159) UEFI capsule updates through `fwupd`.
 - [Added](https://github.com/ni/meta-nilrt/pull/1135) a setting to enable the firewall.
 
 #### Changed
+- [Changed](https://github.com/ni/meta-nilrt/pull/1026) the default login to the local `root` account with an empty password, replacing the NIAuth `admin` user. The root home directory is now `/root`. Authentication now uses `linux-pam` because `ni-auth` no longer ships its PAM modules.
+- [Changed](https://github.com/ni/meta-nilrt/pull/1177) the graphical session to start through LXDM, which signs in automatically as `lvuser` ([#1193](https://github.com/ni/meta-nilrt/pull/1193)).
+- [Changed](https://github.com/ni/meta-nilrt/pull/1165) block devices to be mounted automatically, controlled by the `worldwritable.enabled` setting.
 - [Upgraded](https://github.com/ni/meta-nilrt/pull/1196) `nilrt-snac` to `v4.0.0`.
 - [Upgraded](https://github.com/ni/meta-nilrt/pull/1153) Salt to `3008.3`.
 - [Changed](https://github.com/ni/meta-nilrt/pull/1143) the default package feeds to use HTTPS.
 - [Renamed](https://github.com/ni/meta-nilrt/pull/1145) `ni-factory-reset` to `ni-password-reset`.
 - [Changed](https://github.com/ni/meta-nilrt/pull/1154) the minimum supported safemode version to 27.0.
-- [Reduced](https://github.com/ni/meta-nilrt/pull/1168) boot time.
 
 #### Security
-- [Hardened](https://github.com/ni/linux/pull/312) the kernel configuration.
-- [Changed](https://github.com/ni/meta-nilrt/pull/1150) kernel security defaults.
-- [Enabled](https://github.com/ni/meta-nilrt/pull/1149) CPU mitigations by default in the runmode GRUB configuration.
+- [Hardened](https://github.com/ni/meta-nilrt/pull/1150) runtime network and kernel defaults: sysctl hardening, IPv6 redirects disabled, and IPv6 routing headers rejected.
+- [Enabled](https://github.com/ni/meta-nilrt/pull/1149) CPU mitigations by default in runmode.
+- [Enabled](https://github.com/ni/meta-nilrt/pull/1166) kernel IBT on x64.
+- [Required](https://github.com/ni/meta-nilrt/pull/1110) changing the initial `root` password on first use in runmode and safemode, because the password is expired by default.
 
 #### Removed
-- [Removed](https://github.com/ni/meta-nilrt/pull/1130) and [removed](https://github.com/ni/meta-nilrt/pull/1132) the webserver packages.
+- The webserver packages, removed by [#1130](https://github.com/ni/meta-nilrt/pull/1130) and [#1132](https://github.com/ni/meta-nilrt/pull/1132).
+
+#### Fixed
+- [Fixed](https://github.com/ni/meta-nilrt/pull/1184) `wipe_fs` failing on files with immutable or append-only attributes.
 
 ----
 ## 11.7
